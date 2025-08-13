@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>The Test Html Online</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Sayang!</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Comic Neue', cursive;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+  }
+  .slide {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .active {
+    display: flex;
+  }
+  /* Slide 1 - Open Button */
+  .open-btn {
+    font-family: 'Pacifico', cursive;
+    font-size: 4rem;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc, #ff9900);
+    background-size: 400% 400%;
+    animation: gradient 5s ease infinite, glow 1.5s ease-in-out infinite alternate;
+    color: white;
+  }
+  @keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  @keyframes glow {
+    from {text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc, 0 0 30px #ff00cc;}
+    to {text-shadow: 0 0 20px #fff, 0 0 30px #00ffff, 0 0 40px #00ffff;}
+  }
+  /* Emoji float from bottom */
+  .emoji {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    animation: floatUp 4s linear forwards;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-110vh); opacity: 0;}
+  }
+  /* Slide 2 - Typing effect */
+  .typing {
+    font-size: 1.5rem;
+    white-space: pre-wrap;
+    overflow: hidden;
+    border-right: 3px solid white;
+    animation: caret 0.8s infinite;
+  }
+  @keyframes caret {
+    50% {border-color: transparent;}
+  }
+  /* Slide 3 - Envelope */
+  .envelope {
+    width: 150px;
+    height: 100px;
+    background: #ff6f61;
+    position: relative;
+    cursor: pointer;
+  }
+  .envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 50px solid #ff8a80;
+  }
+  .message {
+    display: none;
+    font-size: 2rem;
+    margin-top: 20px;
+    animation: popUp 0.5s ease forwards;
+  }
+  @keyframes popUp {
+    from {transform: scale(0.5); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+  <button class="open-btn" onclick="nextSlide()">Open 💌</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+  <div id="typingText" class="typing"></div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+  <div class="envelope" onclick="openEnvelope()"></div>
+  <div class="message" id="finalMessage">💖🌸🥰 Surprise! 🥳💌💐</div>
+</div>
+
+<script>
+let currentSlide = 1;
+function nextSlide() {
+  document.getElementById(`slide${currentSlide}`).classList.remove('active');
+  currentSlide++;
+  document.getElementById(`slide${currentSlide}`).classList.add('active');
+  if (currentSlide === 2) startTyping();
+}
+
+// Typing animation
+const text = "Good morning sayang! 🌸💕 Semoga hari ini kamu bahagia banget, sukses, dan disayang sama semua orang! 🤗 Ada yang spesial hari ini? Mungkin kamu setiap sekolahh happy, atau mungkin kamu ingin membuat hari ini jadi hari yang paling romantis dengan memberikan kejutan kecil buat dedeee! 😘💕 Apapun itu, semoga hari ini jadi hari yang paling memorable buat dedee! 💫💋";
+let i = 0;
+function startTyping() {
+  const typingText = document.getElementById("typingText");
+  const interval = setInterval(() => {
+    typingText.textContent += text[i];
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      setTimeout(() => nextSlide(), 1500);
+    }
+  }, 50);
+}
+
+// Envelope open
+function openEnvelope() {
+  document.getElementById("finalMessage").style.display = "block";
+}
+
+// Floating emoji generator (Slide 1 & 2)
+const emojis = ["💐","🥰","😼","🥳","🤩","😊","🤪","🤍","💖","🌸"];
+function spawnEmoji(slideId) {
+  const slide = document.getElementById(slideId);
+  const emoji = document.createElement("div");
+  emoji.className = "emoji";
+  emoji.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  emoji.style.left = Math.random() * 100 + "vw";
+  emoji.style.animationDuration = (3 + Math.random()*2) + "s";
+  slide.appendChild(emoji);
+  setTimeout(() => emoji.remove(), 5000);
+}
+setInterval(() => {
+  if (currentSlide === 1) spawnEmoji("slide1");
+  if (currentSlide === 2) spawnEmoji("slide2");
+}, 300);
+</script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
